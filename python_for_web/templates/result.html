@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Result</h1>
+<p>Characters: {{result.characters}}</p>
+<p>Words: {{result.words}}</p>
+<h2>Most frequent words</h2>
+<ol>
+    {% for word, count in result.top_words %}
+        <li>{{ word }}: {{ count }}</li>
+    {% endfor %}
+</ol>
+<a href="{{ url_for('post') }}">Analyze another text</a>
+{% endblock %}
